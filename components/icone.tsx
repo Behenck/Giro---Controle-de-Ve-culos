@@ -30,6 +30,6 @@ export const Logo = () => (
       <rect width="32" height="32" rx="9" fill="#FF7A1A" />
       <path d="M8 21a8 8 0 0 1 16 0M16 21l5-6.5" fill="none" stroke="#1F0F02" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
-    Torque
+    Giro
   </>
 )

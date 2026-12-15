@@ -9,10 +9,10 @@ const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--grotesk' })
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--mono', preload: false })
 
 export const metadata: Metadata = {
-  title: { default: 'Torque', template: '%s · Torque' },
+  title: { default: 'Giro', template: '%s · Giro' },
   description: 'Controle de veículos',
   robots: { index: false, follow: false },
-  appleWebApp: { title: 'Torque', statusBarStyle: 'black' },
+  appleWebApp: { title: 'Giro', statusBarStyle: 'black' },
 }
 export const viewport: Viewport = { themeColor: '#1C1A18', viewportFit: 'cover' }
 

@@ -9,7 +9,7 @@ import { FERRAMENTAS } from '@/lib/ferramentas'
 export const metadata = { title: 'Integração com IA' }
 
 const config = (url: string, token: string) =>
-  JSON.stringify({ mcpServers: { torque: { type: 'http', url, headers: { Authorization: `Bearer ${token}` } } } }, null, 2)
+  JSON.stringify({ mcpServers: { giro: { type: 'http', url, headers: { Authorization: `Bearer ${token}` } } } }, null, 2)
 
 export default async function Integracao() {
   await contexto()

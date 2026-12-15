@@ -33,7 +33,7 @@ const proximo = (v: Veiculo) => {
 
 export function criarServidor(desativadas: string[]) {
   const servidor = new McpServer(
-    { name: 'torque', version: '1.0.0' },
+    { name: 'giro', version: '1.0.0' },
     {
       instructions: `Controle de veículos pessoais: abastecimentos, médias e manutenção. Hoje é ${hoje()} (horário de Brasília). Valores em reais, distâncias em km. Antes de gravar, confirme com a pessoa qualquer dado que não tenha sido informado.`,
     },

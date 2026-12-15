@@ -1,4 +1,4 @@
-# Torque
+# Giro
 
 Controle de veículos: abastecimentos, médias, manutenção, relatórios e integração com IA (MCP).
 Um único projeto Next.js com Postgres.
@@ -19,7 +19,7 @@ As tabelas são criadas sozinhas quando a aplicação sobe.
 ## Rodar no computador
 
 ```sh
-docker run -d --name torque-db -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=torque -p 5432:5432 postgres:16-alpine
+docker run -d --name giro-db -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=giro -p 5432:5432 postgres:16-alpine
 cp .env.example .env    # preencha APP_PASSWORD
 npm install
 npm run dev             # http://localhost:3000
@@ -29,7 +29,7 @@ npm test                # regras de média, lembretes e números
 Para ver o sistema preenchido com os dados do protótipo (**apaga os veículos do banco**):
 
 ```sh
-docker exec -i torque-db psql -U postgres torque < db/demo.sql
+docker exec -i giro-db psql -U postgres giro < db/demo.sql
 ```
 
 ## Onde fica cada coisa
