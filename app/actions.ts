@@ -130,6 +130,6 @@ export async function alternarFerramenta(nome: string, ligar: boolean) {
 
 export async function gerarToken() {
   return agir(() =>
-    sql(`update config set token = 'giro_' || replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '')`),
+    sql(`update config set token = 'veiculos_' || replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '')`),
   )
 }

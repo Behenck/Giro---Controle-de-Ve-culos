@@ -7,10 +7,10 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'], variable: '--inter' })
 
 export const metadata: Metadata = {
-  title: { default: 'Giro', template: '%s · Giro' },
+  title: { default: 'Veículos', template: '%s · Veículos' },
   description: 'Controle de veículos',
   robots: { index: false, follow: false },
-  appleWebApp: { title: 'Giro', statusBarStyle: 'black' },
+  appleWebApp: { title: 'Veículos', statusBarStyle: 'black' },
 }
 const temaClaro = async () => (await cookies()).get('tema')?.value === 'light'
 

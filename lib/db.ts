@@ -60,7 +60,7 @@ const MIGRACOES = [
   create table config (
     id boolean primary key default true check (id),
     segredo text not null default gen_random_uuid()::text || gen_random_uuid()::text,
-    token text not null default 'giro_' || replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''),
+    token text not null default 'veiculos_' || replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''),
     ferramentas_off text[] not null default '{}'
   );
   insert into config default values;

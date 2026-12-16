@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next'
 
 export default (): MetadataRoute.Manifest => ({
-  name: 'Giro · Controle de veículos',
-  short_name: 'Giro',
+  name: 'Controle de veículos',
+  short_name: 'Veículos',
   lang: 'pt-BR',
   start_url: '/',
   display: 'standalone',
