@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Cabecalho } from '@/components/cabecalho'
+import { Cabecalho, Indicador, Reais } from '@/components/cabecalho'
 import { Barras, Linha, TabelaMeses } from '@/components/graficos'
 import { brl, COMBUSTIVEIS, dataBR, fmt, kml, kmRodados, mediaGeral, plural, soma } from '@/lib/calc'
 import { contexto, type Veiculo } from '@/lib/dados'
@@ -53,26 +53,14 @@ export default async function Relatorios({ searchParams }: { searchParams: Promi
       </Cabecalho>
 
       <section className="grade resumo" aria-label="Resumo do ano">
-        <div className="card kpi acc">
-          <p className="lbl">Gasto total</p>
-          <p className="num">{brl(r.total)}</p>
-          <p className="lbl">{plural(r.ab.length, 'abastecimento', 'abastecimentos')} e {plural(r.se.length, 'serviço', 'serviços')}</p>
-        </div>
-        <div className="card kpi">
-          <p className="lbl">Km rodados</p>
-          <p className="num">{fmt(r.km)} <small>km</small></p>
-          <p className="lbl">Pelas leituras do odômetro</p>
-        </div>
-        <div className="card kpi">
-          <p className="lbl">Custo total por km</p>
-          <p className="num">{r.porKm ? brl(r.porKm) : '—'}</p>
-          <p className="lbl">Combustível e manutenção</p>
-        </div>
-        <div className="card kpi">
-          <p className="lbl">Média no ano</p>
-          <p className="num">{r.media ? <>{fmt(r.media, 1)} <small>km/l</small></> : '—'}</p>
-          <p className="lbl">{fmt(soma(r.ab, (a) => a.litros), 1)} litros</p>
-        </div>
+        <Indicador destaque icone="cifrao" rotulo="Gasto total" valor={<Reais v={r.total} />}>
+          {plural(r.ab.length, 'abastecimento', 'abastecimentos')} e {plural(r.se.length, 'serviço', 'serviços')}
+        </Indicador>
+        <Indicador icone={atual.tipo} rotulo="Km rodados" valor={<>{fmt(r.km)} <small>km</small></>}>Pelas leituras do odômetro</Indicador>
+        <Indicador icone="estrada" rotulo="Custo total por km" valor={r.porKm ? <Reais v={r.porKm} inteiro /> : '—'}>Combustível e manutenção</Indicador>
+        <Indicador icone="medidor" rotulo="Média no ano" valor={r.media ? <>{fmt(r.media, 1)} <small>km/l</small></> : '—'}>
+          {fmt(soma(r.ab, (a) => a.litros), 1)} litros
+        </Indicador>
       </section>
 
       <section className="card">

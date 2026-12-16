@@ -14,6 +14,13 @@ const D = {
   vencido: 'M12 9v4M12 16.5v.5M12 3l9.5 17h-19z',
   voltar: 'M15 5l-7 7 7 7',
   lapis: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+  medidor: 'M12 14l4-4M3.34 19a10 10 0 1 1 17.32 0',
+  cifrao: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6',
+  estrada: 'M4 19L8 5M20 19L16 5M12 6v2M12 11v2M12 16v2',
+  sobe: 'M16 7h6v6M22 7l-8.5 8.5-5-5L2 17',
+  desce: 'M16 17h6v-6M22 17l-8.5-8.5-5 5L2 7',
+  ir: 'M7 7h10v10M7 17L17 7',
+  seta: 'M6 9l6 6 6-6',
   sair: 'M10 4H5v16h5M15 8l4 4-4 4M19 12H9',
 }
 export type NomeIcone = keyof typeof D
@@ -27,8 +34,8 @@ export const Icone = ({ n, className = '' }: { n: NomeIcone; className?: string 
 export const Logo = () => (
   <>
     <svg viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#FF7A1A" />
-      <path d="M8 21a8 8 0 0 1 16 0M16 21l5-6.5" fill="none" stroke="#1F0F02" strokeWidth="2.6" strokeLinecap="round" />
+      <rect width="32" height="32" rx="9" fill="#ff7518" />
+      <path d="M8 21a8 8 0 0 1 16 0M16 21l5-6.5" fill="none" stroke="#1b1b1b" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
     Giro
   </>

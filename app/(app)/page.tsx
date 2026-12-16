@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Cabecalho } from '@/components/cabecalho'
+import { Cabecalho, Indicador, Reais } from '@/components/cabecalho'
 import { Linha } from '@/components/graficos'
 import { Icone } from '@/components/icone'
 import { brl, dataBR, faltam, fmt, kml, mediaGeral, plural, quantidade, soma, somarDias, somarMeses } from '@/lib/calc'
@@ -29,26 +29,18 @@ export default async function Painel({ searchParams }: { searchParams: Promise<{
       </Cabecalho>
 
       <section className="grade resumo" aria-label="Resumo">
-        <div className="card kpi acc">
-          <p className="lbl">Média geral</p>
-          <p className="num">{atual.media ? <>{fmt(atual.media, 1)} <small>km/l</small></> : '—'}</p>
-          <p className="lbl">{comMedia.length ? `Último tanque: ${kml(comMedia.at(-1)!.media)}` : 'Aparece no 2º tanque cheio'}</p>
-        </div>
-        <div className="card kpi">
-          <p className="lbl">Custo por km</p>
-          <p className="num">{atual.media && ultimo ? brl(ultimo.preco / atual.media) : '—'}</p>
-          <p className="lbl">{ultimo ? `${ultimo.combustivel} a ${brl(ultimo.preco)} no último tanque` : 'Sem abastecimentos'}</p>
-        </div>
-        <div className="card kpi">
-          <p className="lbl">Combustível · 30 dias</p>
-          <p className="num">{brl(soma(recentes, (a) => a.total))}</p>
-          <p className="lbl">{plural(recentes.length, 'abastecimento', 'abastecimentos')} · {fmt(soma(recentes, (a) => a.litros), 1)} L</p>
-        </div>
-        <div className="card kpi">
-          <p className="lbl">{proximo?.status === 'vencido' ? 'Serviço vencido há' : 'Próximo serviço em'}</p>
-          <p className="num">{proximo ? <>{quantidade(proximo).split(' ')[0]} <small>{quantidade(proximo).split(' ')[1]}</small></> : '—'}</p>
-          <p className="lbl">{proximo ? `${proximo.nome} ${proximo.alvo}` : 'Nenhum lembrete cadastrado'}</p>
-        </div>
+        <Indicador destaque icone="medidor" rotulo="Média geral" href="/relatorios" valor={atual.media ? <>{fmt(atual.media, 1)} <small>km/l</small></> : '—'}>
+          {comMedia.length ? `Último tanque: ${kml(comMedia.at(-1)!.media)}` : 'Aparece no 2º tanque cheio'}
+        </Indicador>
+        <Indicador icone="estrada" rotulo="Custo por km" href="/relatorios" valor={atual.media && ultimo ? <Reais v={ultimo.preco / atual.media} inteiro /> : '—'}>
+          {ultimo ? `${ultimo.combustivel} a ${brl(ultimo.preco)} no último tanque` : 'Sem abastecimentos'}
+        </Indicador>
+        <Indicador icone="gota" rotulo="Combustível · 30 dias" href="/abastecimentos" valor={<Reais v={soma(recentes, (a) => a.total)} />}>
+          {plural(recentes.length, 'abastecimento', 'abastecimentos')} · {fmt(soma(recentes, (a) => a.litros), 1)} L
+        </Indicador>
+        <Indicador icone="chave" rotulo={proximo?.status === 'vencido' ? 'Serviço vencido há' : 'Próximo serviço em'} href="/manutencao" valor={proximo ? <>{quantidade(proximo).split(' ')[0]} <small>{quantidade(proximo).split(' ')[1]}</small></> : '—'}>
+          {proximo ? `${proximo.nome} ${proximo.alvo}` : 'Nenhum lembrete cadastrado'}
+        </Indicador>
       </section>
 
       <div className="linha">
@@ -86,7 +78,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<{
           {atual.lembretes.slice(0, 5).map((l) => (
             <div className="pilha" key={l.id}>
               <div className="par">
-                <p style={{ fontWeight: 500 }}>{l.nome}</p>
+                <p>{l.nome}</p>
                 <p className={l.status === 'vencido' ? 'lbl bad-t' : 'lbl'}>{faltam(l)}</p>
               </div>
               <div className="bar"><span className={l.status === 'ok' ? 'neutro' : l.status} style={{ width: `${Math.min(Math.max(l.uso, 0), 1) * 100}%` }} /></div>
@@ -135,7 +127,7 @@ export default async function Painel({ searchParams }: { searchParams: Promise<{
             <h2>Gastos em {ano}</h2>
             <p className="lbl">Combustível e manutenção · {atual.nome}</p>
           </div>
-          <p className="num m">{brl(comb + manu)}</p>
+          <p className="num m"><Reais v={comb + manu} /></p>
           {comb + manu > 0 && (
             <div className="duo" role="img" aria-label={`Combustível ${pct}%, manutenção ${100 - pct}%`}>
               {comb > 0 && <span style={{ flex: comb }} />}

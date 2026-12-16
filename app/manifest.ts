@@ -6,8 +6,8 @@ export default (): MetadataRoute.Manifest => ({
   lang: 'pt-BR',
   start_url: '/',
   display: 'standalone',
-  background_color: '#121110',
-  theme_color: '#1C1A18',
+  background_color: '#1b1b1b',
+  theme_color: '#1b1b1b',
   icons: [{ src: '/apple-icon.png', sizes: '512x512', type: 'image/png' }],
   shortcuts: [{ name: 'Novo abastecimento', url: '/abastecer' }],
 })

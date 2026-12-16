@@ -18,7 +18,7 @@ export function Menu() {
   return (
     <nav className="menu" aria-label="Menu principal">
       {ITENS.map(([href, icone, longo, curto]) => (
-        <Link key={href} href={href} className={`nav ${atual === href ? 'on' : ''}`} aria-current={atual === href ? 'page' : undefined}>
+        <Link key={href} href={href} className={`nav ${atual === href ? 'on' : ''}`} title={longo} aria-current={atual === href ? 'page' : undefined}>
           <Icone n={icone} />
           <span className="longo">{longo}</span>
           <span className="curto">{curto}</span>
@@ -31,7 +31,7 @@ export function Menu() {
 export function BotaoTema() {
   return (
     <button
-      className="btn btn-s i"
+      className="atual tema"
       type="button"
       aria-label="Alternar entre tema claro e escuro"
       onClick={() => {

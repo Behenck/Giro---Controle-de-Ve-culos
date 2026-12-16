@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Cabecalho } from '@/components/cabecalho'
+import { Cabecalho, Indicador, Reais } from '@/components/cabecalho'
 import { Excluir } from '@/components/cliente'
 import { Icone } from '@/components/icone'
 import { brl, dataBR, fmt, kml, plural, soma } from '@/lib/calc'
@@ -25,26 +25,16 @@ export default async function Abastecimentos({ searchParams }: { searchParams: P
       </Cabecalho>
 
       <section className="grade resumo" aria-label="Resumo">
-        <div className="card kpi">
-          <p className="lbl">Total abastecido</p>
-          <p className="num">{brl(total)}</p>
-          <p className="lbl">{fmt(litros, 1)} litros</p>
-        </div>
-        <div className="card kpi">
-          <p className="lbl">Preço médio pago</p>
-          <p className="num">{litros ? <>{brl(total / litros)} <small>/L</small></> : '—'}</p>
-          <p className="lbl">{lista[0] ? `Último: ${brl(lista[0].preco)}` : 'Sem abastecimentos'}</p>
-        </div>
-        <div className="card kpi">
-          <p className="lbl">Melhor tanque</p>
-          <p className="num">{medias.length ? <>{fmt(medias[0].media!, 1)} <small>km/l</small></> : '—'}</p>
-          <p className="lbl">{medias.length ? `Em ${dataBR(medias[0].data)}` : 'Aparece no 2º tanque cheio'}</p>
-        </div>
-        <div className="card kpi">
-          <p className="lbl">Pior tanque</p>
-          <p className="num">{medias.length ? <>{fmt(medias.at(-1)!.media!, 1)} <small>km/l</small></> : '—'}</p>
-          <p className="lbl">{medias.length ? `Em ${dataBR(medias.at(-1)!.data)}` : 'Aparece no 2º tanque cheio'}</p>
-        </div>
+        <Indicador destaque icone="gota" rotulo="Total abastecido" valor={<Reais v={total} />}>{fmt(litros, 1)} litros</Indicador>
+        <Indicador icone="cifrao" rotulo="Preço médio pago" valor={litros ? <><Reais v={total / litros} inteiro /> <small>/L</small></> : '—'}>
+          {lista[0] ? `Último: ${brl(lista[0].preco)}` : 'Sem abastecimentos'}
+        </Indicador>
+        <Indicador icone="sobe" rotulo="Melhor tanque" valor={medias.length ? <>{fmt(medias[0].media!, 1)} <small>km/l</small></> : '—'}>
+          {medias.length ? `Em ${dataBR(medias[0].data)}` : 'Aparece no 2º tanque cheio'}
+        </Indicador>
+        <Indicador icone="desce" rotulo="Pior tanque" valor={medias.length ? <>{fmt(medias.at(-1)!.media!, 1)} <small>km/l</small></> : '—'}>
+          {medias.length ? `Em ${dataBR(medias.at(-1)!.data)}` : 'Aparece no 2º tanque cheio'}
+        </Indicador>
       </section>
 
       <section className="card" style={{ gap: 8 }}>

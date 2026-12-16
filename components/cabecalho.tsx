@@ -1,7 +1,9 @@
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { selecionar } from '@/app/actions'
+import { fmt } from '@/lib/calc'
 import type { Veiculo } from '@/lib/dados'
-import { BotaoTema } from './cliente'
+import { Icone, type NomeIcone } from './icone'
 
 export function Cabecalho({ titulo, sub, frota = [], atual, children }: { titulo: string; sub: string; frota?: Veiculo[]; atual?: Veiculo; children?: ReactNode }) {
   const tipos = (['carro', 'moto'] as const).flatMap((t) => frota.find((v) => v.tipo === t) ?? [])
@@ -22,8 +24,26 @@ export function Cabecalho({ titulo, sub, frota = [], atual, children }: { titulo
           ))}
         </div>
       )}
-      <BotaoTema />
       {children}
     </header>
   )
 }
+
+/** Valor em reais com o R$ menor. Os centavos também encolhem, menos em preço por litro ou por km. */
+export function Reais({ v, inteiro }: { v: number; inteiro?: boolean }) {
+  const [reais, centavos] = fmt(v, 2).split(',')
+  return <><small>R$&nbsp;</small>{reais}{inteiro ? `,${centavos}` : <small>,{centavos}</small>}</>
+}
+
+/** `destaque` deixa o cartão em degradê. Use em um só por tela. */
+export const Indicador = ({ icone, rotulo, valor, href, destaque, children }: { icone: NomeIcone; rotulo: string; valor: ReactNode; href?: string; destaque?: boolean; children: ReactNode }) => (
+  <div className={`card kpi ${destaque ? 'acc' : ''}`}>
+    <div className="kpi-topo">
+      <span className="ico"><Icone n={icone} /></span>
+      <p>{rotulo}</p>
+      {href && <Link className="ir" href={href} aria-label={`Abrir ${rotulo}`}><Icone n="ir" /></Link>}
+    </div>
+    <p className="num">{valor}</p>
+    <p className="lbl">{children}</p>
+  </div>
+)

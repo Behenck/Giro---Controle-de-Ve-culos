@@ -24,6 +24,7 @@ export function Linha({ pontos, media, casas, rotulo, descricao }: {
   const larg = (X1 - X0) / Math.max(pontos.length - 1, 1)
   const cada = Math.ceil(pontos.length / 10)
   const ultimo = pontos.length - 1
+  const linha = pontos.map((p, i) => `${x(i)},${y(p.y)}`).join(' ')
   // O rótulo da média fica do lado oposto ao fim da linha.
   const fimAcima = pontos.slice(-3).reduce((s, p) => s + p.y - media, 0) >= 0
 
@@ -38,14 +39,21 @@ export function Linha({ pontos, media, casas, rotulo, descricao }: {
         ))}
         {pontos.map((p, i) => (ultimo - i) % cada === 0 && <text key={i} x={x(i)} y={228} textAnchor="middle">{p.x}</text>)}
         <line x1={X0} x2={X1} y1={y(media)} y2={y(media)} stroke="var(--muted)" strokeWidth="1.5" strokeDasharray="4 5" />
-        <polyline points={pontos.map((p, i) => `${x(i)},${y(p.y)}`).join(' ')} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-        {pontos.map((p, i) => <circle key={i} cx={x(i)} cy={y(p.y)} r={cada > 2 ? 3.5 : 5} fill="var(--accent)" stroke="var(--panel)" strokeWidth="2" />)}
+        <defs>
+          <linearGradient id="subida" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="var(--accent)" stopOpacity=".45" />
+            <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <polygon points={`${x(0)},200 ${linha} ${x(ultimo)},200`} fill="url(#subida)" />
+        <polyline points={linha} fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+        <circle cx={x(ultimo)} cy={y(pontos[ultimo].y)} r={4.5} fill="var(--accent)" stroke="var(--accent)" strokeOpacity=".2" strokeWidth="9" />
         {pontos.length > 1 && (
-          <text x={X1} y={y(media) + (fimAcima ? 17 : -8)} textAnchor="end" style={{ paintOrder: 'stroke', stroke: 'var(--panel)', strokeWidth: 4 }}>
+          <text x={X1} y={y(media) + (fimAcima ? 17 : -8)} textAnchor="end">
             média do período · {fmt(media, casas)}
           </text>
         )}
-        <text className="val" style={{ paintOrder: 'stroke', stroke: 'var(--panel)', strokeWidth: 4 }} x={pontos.length === 1 ? x(0) : X1} y={y(pontos[ultimo].y) - 14} textAnchor={pontos.length === 1 ? 'middle' : 'end'}>{rotulo}</text>
+        <text className="val halo" x={pontos.length === 1 ? x(0) : X1} y={y(pontos[ultimo].y) - 14} textAnchor={pontos.length === 1 ? 'middle' : 'end'}>{rotulo}</text>
         {pontos.map((p, i) => <rect key={i} x={x(i) - larg / 2} y={30} width={larg} height={180} data-dica={p.dica} />)}
       </svg>
     </div>
@@ -87,8 +95,8 @@ export function Barras({ meses, ano }: { meses: Mes[]; ano: number }) {
           const total = m.combustivel + m.manutencao
           return (
             <g key={i}>
-              {c > 0 && <path d={barra(x, 210 - c, c, t ? 0 : 4)} fill="var(--accent)" />}
-              {t > 0 && <path d={barra(x, 210 - c - t, Math.max(t - vao, 1), 4)} fill="var(--muted)" />}
+              {c > 0 && <path d={barra(x, 210 - c, c, t ? 0 : 8)} fill="var(--accent)" />}
+              {t > 0 && <path d={barra(x, 210 - c - t, Math.max(t - vao, 1), 8)} fill="var(--muted)" />}
               {total > 0 && <text className="mes" x={x + 12} y={202 - c - t} textAnchor="middle">{fmt(total)}</text>}
               <text x={x + 12} y={232} textAnchor="middle">{MESES[i]}</text>
               <rect x={X0 + i * larg} y={14} width={larg} height={200} data-dica={`${MESES[i]}/${ano} · ${brl(total)}\nCombustível ${brl(m.combustivel)}\nManutenção ${brl(m.manutencao)}`} />

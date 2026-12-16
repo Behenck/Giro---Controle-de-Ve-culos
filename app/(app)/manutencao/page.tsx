@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { salvarLembrete, salvarServico } from '@/app/actions'
-import { Cabecalho } from '@/components/cabecalho'
+import { Cabecalho, Reais } from '@/components/cabecalho'
 import { CamposLembrete, CamposServico } from '@/components/campos'
 import { Excluir, Modal } from '@/components/cliente'
 import { Icone } from '@/components/icone'
@@ -130,7 +130,7 @@ export default async function Manutencao({ searchParams }: { searchParams: Promi
             <h2>Gastos por categoria</h2>
             <p className="lbl">Manutenção em {ano} · {atual.nome}</p>
           </div>
-          <p className="num m">{brl(total)}</p>
+          <p className="num m"><Reais v={total} /></p>
           {grupos.map((g) => (
             <div className="pilha" key={g.c}>
               <div className="par"><p>{g.c}</p><p className="forte">{brl(g.v)}</p><p className="lbl pct">{Math.round((g.v / total) * 100)}%</p></div>
